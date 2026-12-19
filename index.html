@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f4f3ef">
+<title>Fein stok</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<main id="kapi" hidden>
+  <form id="k-form">
+    <img src="logo.png" alt="Fein" width="119" height="80">
+    <h1 id="k-baslik">Stok ekranı</h1>
+    <p class="mut" id="k-aciklama"></p>
+    <input type="text" name="username" value="Fein stok" autocomplete="username" hidden>
+    <label><span id="k-ad">Şifre</span><input id="k-s1" type="password" required autocapitalize="none" spellcheck="false"></label>
+    <label id="k-tekrar" hidden>Aynı şifreyi tekrar yaz<input id="k-s2" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false"></label>
+    <button type="button" class="duz" id="k-goster">Şifreyi göster</button>
+    <p class="kir" id="k-hata" role="alert"></p>
+    <button class="ana" id="k-dugme">Giriş yap</button>
+  </form>
+</main>
+
+<div id="uyg" hidden>
+  <header>
+    <div id="bant" hidden><p></p><button hidden></button></div>
+    <div class="ust">
+      <nav aria-label="Bölümler">
+        <button data-tab="satis">Satış</button>
+        <button data-tab="stok">Stok</button>
+        <button data-tab="rapor">Rapor</button>
+      </nav>
+      <img src="logo.png" alt="Fein" width="80" height="54">
+      <button id="gun"></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="satis">
+      <div>
+        <div class="arac">
+          <div class="scroll sec" id="kat" role="group" aria-label="Kategori"></div>
+          <input type="search" id="ara" placeholder="Ara" aria-label="Ürün ya da renk ara" autocomplete="off">
+        </div>
+        <div id="grid"></div>
+      </div>
+      <aside id="bugun" aria-label="Bugünün satışları"></aside>
+    </section>
+
+    <section id="stok" hidden>
+      <div class="bas">
+        <div><h1 id="stokb">Stok</h1><p class="mut" id="stokt"></p></div>
+        <button id="sayim">Sayım yap</button>
+        <button id="yeni">Yeni ürün</button>
+      </div>
+      <div class="iki">
+        <div>
+          <div class="scroll sec" id="stf" role="group" aria-label="Stok durumu"></div>
+          <div id="liste"></div>
+        </div>
+        <div><h2>Girişler</h2><div id="gelen"></div></div>
+      </div>
+    </section>
+
+    <section id="rapor" hidden>
+      <div class="bas">
+        <div><h1>Rapor</h1></div>
+        <select id="ay" aria-label="Ay"></select>
+        <button class="ana" id="xls">Excel indir</button>
+      </div>
+      <div id="rap"></div>
+      <div class="iki">
+        <div>
+          <div class="arac"><h2>Satışlar</h2><div class="scroll sec" id="saf" role="group" aria-label="Satış türü"></div></div>
+          <div id="sats"></div>
+        </div>
+        <div id="yan"></div>
+      </div>
+      <footer><span id="son"></span><button class="duz" id="sifre">Şifreyi değiştir</button><button class="duz" id="cik">Bu cihazdan çık</button></footer>
+    </section>
+  </main>
+</div>
+
+<dialog id="d" aria-labelledby="dt"></dialog>
+<div id="toast" role="status" hidden><span></span><button>Geri al</button></div>
+
+<script src="excel.js" defer></script>
+<script src="jszip.min.js" defer></script>
+<script src="uygulama.js" defer></script>
+</body>
+</html>
